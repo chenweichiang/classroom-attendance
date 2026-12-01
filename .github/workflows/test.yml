@@ -34,7 +34,7 @@ jobs:
           python-version: "3.12"
 
       # 每個 action 都釘在 commit SHA，標籤被改指也不會換掉執行的程式；更新由 Dependabot 開 PR
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
 
       - name: Install dependencies
         run: |
