@@ -26,7 +26,7 @@ uv venv .venv && uv pip install -p .venv/bin/python -r requirements.txt -r tests
 
 ## CI
 
-`.github/workflows/test.yml` 在每個 pull request 與每次 push 到 `main` 時，於 GitHub 的 `ubuntu-24.04`、Python 3.12 上跑 `tests/gate.sh --quick`，失敗時把 `/tmp/attend-gate/*.log` 上傳成 artifact。quick 九層全跑，不排除任何測試；full 多的四層（`realtime`、`load`、`rehearsal`、`flaky`）依賴實際時鐘或機器負載，共用 runner 上結果不穩定，不進 CI。
+`.github/workflows/test.yml` 在每個 pull request 與每次 push 到 `main` 時，於 GitHub 的 `ubuntu-24.04`、Python 3.12 上跑 `tests/gate.sh --quick`，失敗時把 `/tmp/attend-gate/*.log` 上傳成 artifact。quick 九層全跑，不排除任何測試；full 多的四層（`realtime`、`load`、`rehearsal`、`flaky`）依賴實際時鐘或機器負載，共用 runner 上結果不穩定，不進 CI。另有一個工作在 Python 3.14 與 3.15 上只跑 `unit`、`state`、`scenario` 三層。
 
 ## 每一層在抓什麼
 

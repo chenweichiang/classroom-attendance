@@ -55,3 +55,38 @@ jobs:
           name: attend-gate-logs
           path: /tmp/attend-gate/*.log
           retention-days: 7
+
+  # 較新的 Python 只跑不需要瀏覽器的層，確認程式與相依套件在新版上能裝、能跑
+  newer-python:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.14", "3.15"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
+
+      - name: Install dependencies
+        run: |
+          uv venv .venv -p python${{ matrix.python-version }}
+          uv pip install -p .venv/bin/python -r requirements.txt -r tests/requirements-dev.lock
+
+      - name: tests/gate.sh (unit, state, scenario)
+        run: tests/gate.sh --only unit,state,scenario
+
+      - name: Upload gate logs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: attend-gate-logs-py${{ matrix.python-version }}
+          path: /tmp/attend-gate/*.log
+          retention-days: 7

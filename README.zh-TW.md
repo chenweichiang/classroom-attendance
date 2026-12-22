@@ -53,7 +53,7 @@
 
 ## 快速開始
 
-本機直接跑，不用 Docker。請用 Python 3.12（Docker 映像與 CI 用的版本），而且要有 `venv` 模組。全新的 Ubuntu 24.04 沒有 `python3-venv`，最小安裝與伺服器版連 Python 本身都沒有：
+本機直接跑，不用 Docker。請用 Python 3.12（Docker 映像與 CI 完整測試用的版本；CI 另在 3.14 與 3.15 上跑不需要瀏覽器的測試），而且要有 `venv` 模組。全新的 Ubuntu 24.04 沒有 `python3-venv`，最小安裝與伺服器版連 Python 本身都沒有：
 
 ```bash
 sudo apt install python3 python3-venv    # Ubuntu／Debian；macOS 略過這步

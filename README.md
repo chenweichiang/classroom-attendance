@@ -51,7 +51,7 @@ Also there: manual sign-in for a dead phone, excused absences, voiding a whole s
 
 ## Quick start
 
-Local, no Docker. Use Python 3.12, the version the Docker image and CI run, with the `venv` module. A fresh Ubuntu 24.04 ships neither `python3-venv` nor, on minimal and server images, Python itself:
+Local, no Docker. Use Python 3.12, the version the Docker image and the full CI gate run (CI also runs the non-browser tests on 3.14 and 3.15), with the `venv` module. A fresh Ubuntu 24.04 ships neither `python3-venv` nor, on minimal and server images, Python itself:
 
 ```bash
 sudo apt install python3 python3-venv    # Ubuntu / Debian; skip on macOS
